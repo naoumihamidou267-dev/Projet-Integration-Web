@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Le Délice - Restaurant & Café</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body.restaurant-page {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff8f0;
+            color: #333;
+        }
+
+        .restaurant-page header {
+            background: #7b241c;
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .restaurant-page header h1 {
+            font-size: 42px;
+            margin: 0;
+        }
+
+        .restaurant-page header p {
+            font-size: 18px;
+        }
+
+        .restaurant-page nav {
+            background: #a93226;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .restaurant-page nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        .restaurant-page .presentation {
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .restaurant-page .presentation h2 {
+            color: #a93226;
+        }
+
+        .restaurant-page .menu-section {
+            padding: 25px 15px;
+            text-align: center;
+        }
+
+        .restaurant-page .menu-section h2 {
+            color: #a93226;
+            font-size: 30px;
+        }
+
+        .restaurant-page .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 30px auto;
+        }
+
+        .restaurant-page .categories button {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .restaurant-page .categories button:hover,
+        .restaurant-page .categories button.active {
+            background: #a93226;
+        }
+
+        .restaurant-page .produits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 280px));
+            justify-content: center;
+            gap: 25px;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .restaurant-page .carte {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+            transition: transform 0.3s;
+        }
+
+        .restaurant-page .carte:hover {
+            transform: translateY(-5px);
+        }
+
+        .restaurant-page .carte img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .restaurant-page .carte-contenu {
+            padding: 20px;
+        }
+
+        .restaurant-page .carte h3 {
+            color: #a93226;
+        }
+
+        .restaurant-page .prix {
+            color: #e67e22;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .restaurant-page .image-erreur {
+            height: 200px;
+            background: #f3e5d8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            box-sizing: border-box;
+            color: #7b241c;
+        }
+
+        .restaurant-page footer {
+            background: #7b241c;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        .restaurant-page footer a {
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .restaurant-page header h1 {
+                font-size: 32px;
+            }
+        }
+
+        /* Panier et boutons de commande */
+        .restaurant-page .logo-restaurant { width:100px; height:100px; object-fit:contain; display:block; margin:0 auto 10px; }
+        .restaurant-page .ajouter-panier, .restaurant-page .panier button { background:#a93226; color:white; border:0; border-radius:8px; padding:10px 14px; cursor:pointer; }
+        .restaurant-page .ajouter-panier:hover, .restaurant-page .panier button:hover { background:#7b241c; }
+        .restaurant-page .panier { max-width:850px; margin:25px auto; padding:24px 18px; background:white; border-radius:15px; box-shadow:0 4px 14px #0002; }
+        .restaurant-page .panier h2 { color:#a93226; text-align:center; }
+        .restaurant-page .ligne-panier { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:13px 0; border-bottom:1px solid #e9d9ce; }
+        .restaurant-page .commandes-panier { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+        .restaurant-page .commandes-panier button { min-width:38px; }
+        .restaurant-page .total-panier { text-align:right; font-size:23px; color:#a93226; font-weight:bold; }
+        .restaurant-page #vider-panier { display:block; margin:12px 0 0 auto; }
+        .restaurant-page button:focus-visible { outline:3px solid #e67e22; outline-offset:3px; }
+
+        /* Adaptation telephones et tablettes */
+        .restaurant-page, .restaurant-page * { box-sizing: border-box; }
+        .restaurant-page { overflow-wrap: anywhere; }
+        .restaurant-page nav { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px 16px; }
+        .restaurant-page nav a { display:inline-block; margin:0; padding:8px 4px; }
+        .restaurant-page .categories button { min-height:44px; }
+        .restaurant-page .carte { min-width:0; }
+        .restaurant-page .panier { width:calc(100% - 30px); }
+        @media (max-width: 767px) {
+            .restaurant-page header { padding:24px 12px; }
+            .restaurant-page header h1 { font-size:clamp(28px,8vw,36px); }
+            .restaurant-page header p { font-size:15px; }
+            .restaurant-page nav { padding:10px; gap:4px 12px; }
+            .restaurant-page nav a { font-size:14px; padding:10px 3px; }
+            .restaurant-page .presentation { padding:25px 16px; }
+            .restaurant-page .menu-section { padding:20px 12px; }
+            .restaurant-page .menu-section h2 { font-size:25px; }
+            .restaurant-page .categories { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:20px auto; }
+            .restaurant-page .categories button { width:100%; font-size:14px; padding:12px 6px; }
+            .restaurant-page .produits { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:20px auto; }
+            .restaurant-page .carte img, .restaurant-page .image-erreur { height:150px; }
+            .restaurant-page .carte-contenu { padding:12px; }
+            .restaurant-page .carte h3 { font-size:16px; }
+            .restaurant-page .carte p { font-size:14px; }
+            .restaurant-page .prix { font-size:18px; }
+            .restaurant-page .ajouter-panier { width:100%; min-height:44px; font-size:13px; padding:8px 5px; }
+            .restaurant-page .panier { padding:16px 12px; }
+            .restaurant-page .ligne-panier { align-items:flex-start; }
+            .restaurant-page .commandes-panier { width:100%; }
+        }
+        @media (max-width: 420px) {
+            .restaurant-page .produits { grid-template-columns:minmax(0,1fr); max-width:330px; }
+            .restaurant-page .carte img, .restaurant-page .image-erreur { height:205px; }
+            .restaurant-page .carte-contenu { padding:16px; }
+            .restaurant-page .carte h3 { font-size:19px; }
+            .restaurant-page .categories button { font-size:13px; }
+        }
+    </style>
+</head>
+
+<body class="restaurant-page">
+
+    <header>
+        <img src="image/Logo Le Delice.png"
+         alt="Logo Le Délice"
+         class="logo-restaurant">
+
+    <h1>Le Délice</h1>
+        <p>Restaurant • Café • Pâtisserie</p>
+        <p>Le plaisir de bien manger !</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Mon Portfolio</a>
+        <a href="#accueil">Accueil</a>
+        <a href="#menu">Notre Menu</a>
+        <a href="#panier">🛒 Panier (<span id="compteur-panier">0</span>)</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section class="presentation" id="accueil">
+
+        <h2>Bienvenue chez Le Délice</h2>
+
+        <p>
+            Découvrez notre restaurant polyvalent,
+            où chaque plat est préparé avec passion.
+        </p>
+
+        <p>
+            Pizzas, burgers, cafés, pâtisseries,
+            petits-déjeuners et bien plus encore !
+        </p>
+
+    </section>
+
+    <section class="menu-section" id="menu">
+
+        <h2>🍴 Découvrez notre menu</h2>
+
+        <div class="categories">
+
+            <button onclick="afficherProduits('pizza', this)">
+                🍕 Pizzas
+            </button>
+
+            <button onclick="afficherProduits('burgers', this)">
+                🍔 Burgers
+            </button>
+
+            <button onclick="afficherProduits('plats', this)">
+                🍝 Plats
+            </button>
+
+            <button onclick="afficherProduits('cafes', this)">
+                ☕ Cafés
+            </button>
+
+            <button onclick="afficherProduits('petit-dejeuner', this)">
+                🥐 Petit-déjeuner
+            </button>
+
+            <button onclick="afficherProduits('dessert', this)">
+                🍰 Desserts
+            </button>
+
+            <button onclick="afficherProduits('boisson', this)">
+                🥤 Boissons
+            </button>
+
+        </div>
+
+        <div class="produits" id="liste-produits"></div>
+
+    </section>
+
+
+    <section class="panier" id="panier" aria-labelledby="titre-panier">
+        <h2 id="titre-panier">🛒 Mon panier</h2>
+        <div id="articles-panier" aria-live="polite"></div>
+        <p class="total-panier" id="total-panier">Total : 0 DT</p>
+        <button type="button" id="vider-panier">Vider le panier</button>
+        <p><small>Panier de démonstration : aucune commande ni paiement n'est envoyé.</small></p>
+    </section>
+
+    <footer id="contact">
+
+        <h3>Le Délice</h3>
+
+        <p>Restaurant • Café • Pâtisserie</p>
+
+        <p>Projet réalisé par Naoumi Hamidou</p>
+
+        <a href="index.html">Retour à mon Portfolio</a>
+
+    </footer>
+
+    <script>
+
+
+        const produits = [
+
+            // PIZZAS
+
+            ["pizza", "Pizza Margherita", 15,
+             "Margherita Pizza.jpg",
+             "Tomate, mozzarella et basilic."],
+
+            ["pizza", "Pizza au thon", 18,
+             "Pizza au thon.jpg",
+             "Pizza garnie de thon et de fromage."],
+
+            ["pizza", "Pizza quatre fromages", 20,
+             "Pizza quatre fromages.jpg",
+             "Un mélange de quatre fromages."],
+
+
+            // BURGERS
+
+            ["burgers", "Cheeseburger", 12,
+             "Cheeseburger.jpg",
+             "Steak, fromage et sauce maison."],
+
+            ["burgers", "Double Cheeseburger", 18,
+             "Double Cheeseburger.jpg",
+             "Double steak et fromage fondant."],
+
+            ["burgers", "Sandwich", 10,
+             "sandwiche.jpg",
+             "Sandwich garni et savoureux."],
+
+
+            // PLATS
+
+            ["plats", "Escalope", 22,
+             "escalope.jpg",
+             "Escalope accompagnée de garniture."],
+
+            ["plats", "Spaghetti", 18,
+             "Spaghetti.jpg",
+             "Spaghetti à la sauce maison."],
+
+            ["plats", "Spaghetti sauce", 20,
+             "Spaghetti sauce bolognaise.jpg",
+             "Spaghetti avec une sauce savoureuse."],
+
+
+            // CAFÉS
+
+            ["cafes", "Espresso", 3,
+             "expresso.jpg",
+             "Un café intense et aromatique."],
+
+            ["cafes", "Cappuccino", 5,
+             "cappuccino.jpg",
+             "Espresso, lait chaud et mousse."],
+
+            ["cafes", "Café crème", 4,
+             "cafe-creme.jpg",
+             "Un café doux accompagné de crème."],
+
+
+            // PETITS-DÉJEUNERS
+
+            ["petit-dejeuner", "Crêpes", 10,
+             "crepe.jpg",
+             "Délicieuses crêpes maison."],
+
+            ["petit-dejeuner", "Croissant", 4,
+             "croissant.jpg",
+             "Croissant croustillant et doré."],
+
+            ["petit-dejeuner", "Omelette", 8,
+             "omelette.jpg",
+             "Omelette fraîchement préparée."],
+
+            ["petit-dejeuner", "Pancakes", 12,
+             "pancake.jpg",
+             "Pancakes moelleux et gourmands."],
+
+
+            // DESSERTS
+
+            ["dessert", "Cheesecake", 10,
+             "Cheesecake.jpg",
+             "Cheesecake crémeux et délicieux."],
+
+            ["dessert", "Cupcake vanille", 7,
+             "cupcake vanille.jpg",
+             "Cupcake moelleux à la vanille."],
+
+            ["dessert", "Cupcake chocolat", 7,
+             "cupcakechocolat.jpg",
+             "Cupcake gourmand au chocolat."],
+
+            ["dessert", "Tiramisu", 12,
+             "tiramisu.jpg",
+             "Dessert italien au café et mascarpone."],
+
+
+            // BOISSONS
+
+            ["boisson", "Milkshake chocolat", 9,
+             "chocolate milkshake.jpg",
+             "Milkshake frais au chocolat."],
+
+            ["boisson", "Jus d'orange", 6,
+             "orange juice.jpg",
+             "Jus d'orange rafraîchissant."],
+
+            ["boisson", "mojito", 6,
+             "mojito.jpg",
+             "Cocktail rafraîchissant."]
+             
+             
+
+        ];
+
+
+        // DOSSIERS DES PHOTOS
+
+        const dossiers = {
+            pizza: "pizza",
+            burgers: "burgers",
+            plats: "plats",
+            cafes: "cafes",
+            "petit-dejeuner": "petit-dejeuner",
+            dessert: "dessert",
+            boisson: "boisson"
+        };
+
+
+        // AFFICHAGE DES PRODUITS
+
+        function afficherProduits(categorie, bouton) {
+
+            const conteneur =
+                document.getElementById("liste-produits");
+
+            conteneur.innerHTML = "";
+
+            document.querySelectorAll(".categories button")
+                .forEach(btn => btn.classList.remove("active"));
+
+            if (bouton) {
+                bouton.classList.add("active");
+            }
+
+            const selection = produits.filter(
+                produit => produit[0] === categorie
+            );
+
+            selection.forEach(produit => {
+
+                const [cat, nom, prix, image, description] = produit;
+
+                const carte = document.createElement("div");
+                carte.className = "carte";
+
+                const photo = document.createElement("img");
+
+                photo.src =
+                    "image/" + dossiers[cat] + "/" + image;
+
+                photo.alt = nom;
+
+                photo.onerror = function() {
+
+                    const message = document.createElement("div");
+                    message.className = "image-erreur";
+                    message.textContent =
+                        "Photo introuvable : " + image;
+
+                    photo.replaceWith(message);
+
+                    console.error("Image introuvable :", photo.src);
+                };
+
+                const contenu = document.createElement("div");
+                contenu.className = "carte-contenu";
+
+                const titre = document.createElement("h3");
+                titre.textContent = nom;
+
+                const texte = document.createElement("p");
+                texte.textContent = description;
+
+                const tarif = document.createElement("p");
+                tarif.className = "prix";
+                tarif.textContent = prix + " DT";
+
+                const ajouter = document.createElement("button");
+                ajouter.type = "button";
+                ajouter.className = "ajouter-panier";
+                ajouter.textContent = "🛒 Ajouter au panier";
+                ajouter.addEventListener("click", () => ajouterAuPanier(produits.indexOf(produit)));
+                contenu.append(titre, texte, tarif, ajouter);
+                carte.append(photo, contenu);
+
+                conteneur.appendChild(carte);
+
+            });
+
+        }
+
+
+        // AFFICHER LES PIZZAS AU DÉMARRAGE
+
+        afficherProduits(
+            "pizza",
+           document.querySelector(".categories button")
+    );
+
+
+        // PANIER : les indices correspondent aux lignes du tableau produits.
+        const clePanier = "le-delice-panier-v1";
+        let panier = {};
+        try {
+            const sauvegarde = JSON.parse(localStorage.getItem(clePanier) || "{}");
+            if (sauvegarde && typeof sauvegarde === "object" && !Array.isArray(sauvegarde)) {
+                for (const [id, quantite] of Object.entries(sauvegarde)) {
+                    if (/^\d+$/.test(id) && Number(id) < produits.length && Number.isInteger(quantite) && quantite > 0) {
+                        panier[id] = Math.min(quantite, 99);
+                    }
+                }
+            }
+        } catch (erreur) { panier = {}; }
+
+        function enregistrerPanier() {
+            try { localStorage.setItem(clePanier, JSON.stringify(panier)); }
+            catch (erreur) { console.warn("Panier non sauvegardé", erreur); }
+        }
+
+        function ajouterAuPanier(id) {
+            panier[id] = Math.min((panier[id] || 0) + 1, 99);
+            enregistrerPanier();
+            afficherPanier();
+        }
+
+        function modifierQuantite(id, difference) {
+            const nouvelleQuantite = (panier[id] || 0) + difference;
+            if (nouvelleQuantite <= 0) delete panier[id];
+            else panier[id] = Math.min(nouvelleQuantite, 99);
+            enregistrerPanier();
+            afficherPanier();
+        }
+
+        function afficherPanier() {
+            const liste = document.getElementById("articles-panier");
+            liste.replaceChildren();
+            let total = 0;
+            let nombre = 0;
+            for (const [identifiant, quantite] of Object.entries(panier)) {
+                const id = Number(identifiant);
+                const produit = produits[id];
+                if (!produit) continue;
+                const nom = produit[1];
+                const prix = Number(produit[2]);
+                total += prix * quantite;
+                nombre += quantite;
+                const ligne = document.createElement("div");
+                ligne.className = "ligne-panier";
+                const info = document.createElement("span");
+                info.textContent = nom + " - " + prix + " DT × " + quantite;
+                const commandes = document.createElement("div");
+                commandes.className = "commandes-panier";
+                const moins = document.createElement("button");
+                moins.type = "button";
+                moins.textContent = "−";
+                moins.setAttribute("aria-label", "Diminuer " + nom);
+                moins.addEventListener("click", () => modifierQuantite(id, -1));
+                const plus = document.createElement("button");
+                plus.type = "button";
+                plus.textContent = "+";
+                plus.setAttribute("aria-label", "Augmenter " + nom);
+                plus.addEventListener("click", () => modifierQuantite(id, 1));
+                const supprimer = document.createElement("button");
+                supprimer.type = "button";
+                supprimer.textContent = "Supprimer";
+                supprimer.addEventListener("click", () => { delete panier[id]; enregistrerPanier(); afficherPanier(); });
+                commandes.append(moins, plus, supprimer);
+                ligne.append(info, commandes);
+                liste.appendChild(ligne);
+            }
+            if (!nombre) liste.textContent = "Votre panier est vide.";
+            document.getElementById("total-panier").textContent = "Total : " + total + " DT";
+            document.getElementById("compteur-panier").textContent = nombre;
+        }
+
+        document.getElementById("vider-panier").addEventListener("click", () => {
+            panier = {};
+            enregistrerPanier();
+            afficherPanier();
+        });
+        afficherPanier();
+
+    </script>
+
+</body>
+</html>
