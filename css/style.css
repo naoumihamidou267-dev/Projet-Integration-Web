@@ -1,0 +1,237 @@
+/* Style général */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* Barre de navigation */
+.navbar {
+    background-color: #172e4d;
+}
+
+/* Section d'accueil */
+.hero {
+    background: linear-gradient(135deg, #172e4d, #3273dc);
+}
+
+.hero .title {
+    color: white;
+}
+
+.hero .subtitle {
+    color: #f5c76b;
+}
+
+/* Titres des sections */
+.section .title {
+    color: #172e4d;
+}
+
+/* Cartes et encadrés */
+.box,
+.card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Effet au passage de la souris */
+.card:hover {
+    transform: translateY(-5px);
+    transition: 0.3s;
+}
+
+/* Boutons */
+.button.is-link {
+    background-color: #172e4d;
+}
+
+.button.is-link:hover {
+    background-color: #3273dc;
+}
+
+/* Pied de page */
+.footer {
+    background-color: #172e4d;
+    color: white;
+}
+
+/* RESTAURANT LE DELICE */
+
+.restaurant-page {
+    background-color: #fffaf3;
+    color: #49362b;
+}
+
+/* NAVIGATION */
+
+.restaurant-navbar {
+    background-color: #49362b;
+    padding: 10px 20px;
+}
+
+.restaurant-navbar .navbar-item {
+    color: white;
+}
+
+.restaurant-navbar .navbar-item:hover {
+    background-color: #71513d;
+    color: white;
+}
+
+.restaurant-logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #f1d2a5 !important;
+}
+
+/* ACCUEIL */
+
+.restaurant-hero {
+    background: linear-gradient(
+        135deg,
+        #6b4934,
+        #b88b65
+    );
+}
+
+.restaurant-hero .title {
+    color: white;
+}
+
+.restaurant-hero .subtitle {
+    color: #ffe1b5;
+}
+
+.restaurant-hero p {
+    color: white;
+    font-size: 18px;
+}
+
+.restaurant-button {
+    background-color: #f1d2a5;
+    color: #49362b;
+    border: none;
+    font-weight: bold;
+}
+
+.restaurant-button:hover {
+    background-color: #fff0d9;
+}
+
+/* TITRES */
+
+.restaurant-page .section .title {
+    color: #704b35;
+}
+
+/* BOUTONS DES CATÉGORIES */
+
+.menu-filtres {
+    margin-bottom: 35px;
+}
+
+.menu-filtres .button {
+    border-radius: 25px;
+    background-color: #f1e2d0;
+    color: #49362b;
+    border: 1px solid #d7b99b;
+}
+
+.menu-filtres .button:hover,
+.menu-filtres .button.is-active {
+    background-color: #704b35;
+    color: white;
+}
+
+/* CARTES DES PLATS */
+
+.restaurant-card {
+    border-radius: 15px;
+    overflow: hidden;
+    height: 100%;
+    background-color: white;
+    transition: transform 0.3s;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-5px);
+}
+
+.restaurant-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.restaurant-card .card-content {
+    padding: 25px;
+}
+
+.restaurant-card .title {
+    color: #704b35;
+}
+
+.restaurant-card p {
+    line-height: 1.6;
+}
+
+/* PRIX */
+
+.prix {
+    color: #98652c;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* À PROPOS */
+
+.restaurant-apropos {
+    background-color: #f5e8d8;
+}
+
+.restaurant-apropos p {
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+.restaurant-footer {
+    background-color: #49362b;
+    color: white;
+}
+
+.restaurant-footer a {
+    color: #f1d2a5;
+}
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 768px) {
+
+    .restaurant-hero .title {
+        font-size: 32px;
+    }
+
+    .restaurant-navbar .navbar-menu {
+        background-color: #49362b;
+    }
+
+    .menu-filtres .button {
+        font-size: 13px;
+    }
+
+    .restaurant-card {
+        margin-bottom: 20px;
+    }
+}
+.restaurant-page .logo-restaurant {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 10px;
+}
